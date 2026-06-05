@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChowNow — Food Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:           #0E0E0F;
+      --surface:      #181819;
+      --surface-2:    #222224;
+      --card:         #1D1D1F;
+      --border:       rgba(255,255,255,0.07);
+      --border-hover: rgba(255,106,36,0.5);
+      --accent:       #FF6A24;
+      --accent-dim:   rgba(255,106,36,0.12);
+      --accent-glow:  rgba(255,106,36,0.25);
+      --gold:         #F5C842;
+      --green:        #3ECA8A;
+      --green-dim:    rgba(62,202,138,0.12);
+      --text:         #F0EDE8;
+      --text-2:       #9A9898;
+      --text-3:       #5C5B5A;
+      --radius-s:     8px;
+      --radius-m:     14px;
+      --radius-l:     20px;
+      --radius-xl:    28px;
+      --shadow:       0 8px 32px rgba(0,0,0,0.45);
+      --shadow-card:  0 2px 12px rgba(0,0,0,0.35);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── PAGE LOAD ANIMATIONS ──────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── HEADER ────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(14,14,15,0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      animation: slideDown 0.5s ease both;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .logo em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+      pointer-events: none;
+    }
+    .search-wrap input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-m);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      padding: 11px 16px 11px 42px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-wrap input::placeholder { color: var(--text-3); }
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .header-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hdr-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .hdr-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .cart-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius-m);
+      padding: 0 18px;
+      height: 40px;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .cart-btn:hover { opacity: 0.88; transform: scale(0.98); }
+
+    /* ─── MAIN LAYOUT ───────────────────────────────── */
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 28px 64px;
+    }
+
+    /* ─── LOCATION ──────────────────────────────────── */
+    .location-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 32px;
+      font-size: 13px;
+      color: var(--text-2);
+      animation: fadeIn 0.6s 0.1s ease both;
+    }
+    .location-row svg { color: var(--accent); flex-shrink: 0; }
+    .location-row strong { color: var(--text); font-weight: 600; }
+    .location-row .change {
+      color: var(--accent);
+      font-weight: 500;
+      cursor: pointer;
+      margin-left: 2px;
+    }
+    .location-row .change:hover { text-decoration: underline; }
+
+    /* ─── NAV SECTION LABEL ─────────────────────────── */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 14px;
+      animation: fadeUp 0.5s 0.15s ease both;
+    }
+
+    /* ─── NAV GRID ──────────────────────────────────── */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 40px;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+
+    .nav-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-l);
+      padding: 22px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.22s, background 0.22s, transform 0.18s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .nav-card:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-2);
+      transform: translateY(-3px);
+    }
+    .nav-card.active {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .nav-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-m);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    .nav-icon-wrap.food    { background: rgba(255,106,36,0.14); }
+    .nav-icon-wrap.pharma  { background: rgba(82,167,255,0.12); }
+    .nav-icon-wrap.bills   { background: rgba(62,202,138,0.12); }
+
+    .nav-card-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .nav-card.active .nav-card-label { color: var(--accent); }
+
+    .nav-card-sub {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: -8px;
+    }
+
+    .nav-badge {
+      margin-top: auto;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 30px;
+    }
+    .nav-badge.orange { background: var(--accent-dim); color: var(--accent); }
+    .nav-badge.blue   { background: rgba(82,167,255,0.1); color: #52A7FF; }
+    .nav-badge.green  { background: var(--green-dim); color: var(--green); }
+
+    /* ─── PROMO BANNER ──────────────────────────────── */
+    .promo-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 30px 36px;
+      margin-bottom: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      animation: fadeUp 0.5s 0.25s ease both;
+    }
+    .promo-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(255,106,36,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .promo-tag {
+      display: inline-block;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 30px;
+      margin-bottom: 12px;
+    }
+    .promo-banner h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: -0.4px;
+    }
+    .promo-banner h2 span { color: var(--accent); }
+    .promo-banner p {
+      font-size: 14px;
+      color: var(--text-2);
+      margin-bottom: 20px;
+    }
+    .promo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: var(--radius-m);
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .promo-btn:hover { opacity: 0.88; transform: scale(0.98); }
+
+    .promo-visual {
+      font-size: 96px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-left: 24px;
+      filter: drop-shadow(0 8px 20px rgba(255,106,36,0.3));
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    /* ─── SECTION HEADER ────────────────────────────── */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      animation: fadeUp 0.5s 0.3s ease both;
+    }
+    .section-head h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: -0.3px;
+    }
+    .section-head a {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .section-head a:hover { opacity: 0.75; }
+
+    /* ─── RESTAURANT GRID ───────────────────────────── */
+    .resto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+
+    /* Featured card spans full top row */
+    .resto-card:first-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+    }
+    .resto-card:first-child .card-img-wrap {
+      height: 100%;
+      min-height: 240px;
+    }
+    .resto-card:first-child .card-img-wrap img {
+      height: 100%;
+    }
+
+    .resto-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-l);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.22s, transform 0.22s, box-shadow 0.22s;
+      animation: fadeUp 0.5s ease both;
+    }
+    .resto-card:nth-child(1) { animation-delay: 0.35s; }
+    .resto-card:nth-child(2) { animation-delay: 0.42s; }
+    .resto-card:nth-child(3) { animation-delay: 0.49s; }
+    .resto-card:nth-child(4) { animation-delay: 0.56s; }
+    .resto-card:nth-child(5) { animation-delay: 0.63s; }
+
+    .resto-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(255,106,36,0.12);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .resto-card:hover .card-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .card-top-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(14,14,15,0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 30px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-fav {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(14,14,15,0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+    .card-fav:hover { background: rgba(255,106,36,0.2); }
+
+    .card-body {
+      padding: 16px 18px 18px;
+    }
+    .resto-card:first-child .card-body {
+      padding: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-cuisine {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .card-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+    .resto-card:first-child .card-name {
+      font-size: 26px;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .resto-card:first-child .card-desc { display: block; }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-2);
+      background: var(--surface-2);
+      padding: 5px 11px;
+      border-radius: 30px;
+    }
+    .meta-pill svg { flex-shrink: 0; }
+    .meta-pill.delivery { color: var(--accent); background: var(--accent-dim); }
+    .meta-pill.free     { color: var(--green);  background: var(--green-dim); }
+
+    .card-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+    .resto-card:first-child .card-divider { margin: 20px 0; }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .card-rating span { color: var(--text-3); font-weight: 400; font-size: 12px; }
+
+    .card-order-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(255,106,36,0.2);
+      border-radius: var(--radius-s);
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .card-order-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ─── FOOTER ────────────────────────────────────── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      margin-top: 72px;
+    }
+
+    .footer-main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 56px 28px 44px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-brand .logo { font-size: 22px; margin-bottom: 14px; display: block; }
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.7;
+      max-width: 260px;
+      margin-bottom: 22px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+    }
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-s);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+    .social-btn:hover { background: var(--accent-dim); border-color: var(--border-hover); }
+
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul li a {
+      font-size: 13px;
+      color: var(--text-2);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+    }
+    .footer-bottom-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+    .footer-bottom p span { color: var(--accent); }
+
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-legal a {
+      font-size: 12px;
+      color: var(--text-3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-legal a:hover { color: var(--text-2); }
+
+    /* ─── APP DOWNLOAD BADGE ────────────────────────── */
+    .app-badges {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .app-badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-s);
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .app-badge:hover { border-color: var(--accent); background: var(--accent-dim); }
+    .app-badge-icon { font-size: 18px; }
+    .app-badge-text { font-size: 11px; color: var(--text-2); line-height: 1.3; }
+    .app-badge-text strong { display: block; font-size: 12px; color: var(--text); font-weight: 600; }
+
+    /* ─── RESPONSIVE ────────────────────────────────── */
+    @media (max-width: 900px) {
+      .resto-grid { grid-template-columns: repeat(2, 1fr); }
+      .resto-card:first-child { grid-template-columns: 1fr; }
+      .resto-card:first-child .card-img-wrap { min-height: 200px; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .header-inner { padding: 0 16px; gap: 12px; }
+      .search-wrap { display: none; }
+      main { padding: 24px 16px 56px; }
+      .nav-grid { gap: 10px; }
+      .nav-card { padding: 16px 12px; }
+      .nav-icon-wrap { width: 42px; height: 42px; font-size: 22px; }
+      .promo-visual { font-size: 64px; }
+      .promo-banner h2 { font-size: 20px; }
+      .resto-grid { grid-template-columns: 1fr; }
+      .resto-card:first-child { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">Chow<em>Now</em></div>
+
+      <div class="search-wrap">
+       
+        <input type="text" placeholder="Search restaurants, cuisines, dishes…" />
+      </div>
+
+      <div class="header-right">
+        <button class="hdr-btn" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+
+        <button class="hdr-btn" aria-label="Profile">
+          <i class="fa-regular fa-user"></i>
+        </button>
+        <button class="cart-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          Cart · 0
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════
+       MAIN
+  ═══════════════════════════════════════════ -->
+  <main>
+
+    <!-- Location -->
+    <div class="location-row">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+      Delivering to &nbsp;<strong>Victoria Island, Lagos</strong>
+      <span class="change">Change ›</span>
+    </div>
+
+    <!-- Nav Section Label -->
+    <p class="eyebrow">What can we get you?</p>
+
+    <!-- Nav Grid -->
+    <div class="nav-grid">
+
+      <button class="nav-card active" aria-pressed="true">
+        <div class="nav-icon-wrap food">🍔</div>
+        <div>
+          <div class="nav-card-label">Restaurants</div>
+          <div class="nav-card-sub">240+ places near you</div>
+        </div>
+        <span class="nav-badge orange">Open Now</span>
+      </button>
+
+      <button class="nav-card" aria-pressed="false">
+        <div class="nav-icon-wrap pharma">💊</div>
+        <div>
+          <div class="nav-card-label">Pharmacies</div>
+          <div class="nav-card-sub">Meds &amp; wellness items</div>
+        </div>
+        <span class="nav-badge blue">80+ stores</span>
+      </button>
+
+      <button class="nav-card" aria-pressed="false">
+        <div class="nav-icon-wrap bills">📋</div>
+        <div>
+          <div class="nav-card-label">Bills</div>
+          <div class="nav-card-sub">Pay utilities &amp; airtime</div>
+        </div>
+        <span class="nav-badge green">Instant Pay</span>
+      </button>
+
+    </div>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+      <div>
+        <span class="promo-tag">🔥 Limited Offer</span>
+        <h2>Get <span>30% off</span> your<br>first order today</h2>
+        <p>Use code <strong>NOMNOM30</strong> at checkout. New users only.</p>
+        <button class="promo-btn">
+          Order Now
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+      <div class="promo-visual">🍕</div>
+    </div>
+
+    <!-- Section Header -->
+    <div class="section-head">
+      <h2>Featured Restaurants</h2>
+      <a href="#">See all &nbsp;›</a>
+    </div>
+
+    <!-- Restaurant Grid -->
+    <div class="resto-grid">
+
+
+      <!-- ── Card 1 (Featured Hero) ── -->
+      <article class="resto-card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=720&q=80"
+            alt="Ember & Co. restaurant interior"
+            loading="eager"
+          />
+          <div class="card-top-badge">
+            ★ &nbsp;4.9 · Editor's Pick
+          </div>
+          <div class="card-fav">🤍</div>
+        </div>
+        <div class="card-body">
+          <p class="card-cuisine">American BBQ · Grills</p>
+          <h3 class="card-name">Ember &amp; Co.</h3>
+          <p class="card-desc">
+            Slow-smoked meats, hand-crafted sauces, and a menu built for serious carnivores. The brisket is legendary across Lagos.
+          </p>
+          <div class="card-meta">
+            <span class="meta-pill delivery">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              20 – 30 min
+            </span>
+            <span class="meta-pill free">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+              </svg>
+              Free Delivery
+            </span>
+            <span class="meta-pill">₦ 2,500 min</span>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-footer-row">
+            <div class="card-rating">
+              ★ 4.9 <span>(1.2k reviews)</span>
+            </div>
+            <button class="card-order-btn">
+              Order Now
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- ── Card 2 ── -->
+      <article class="resto-card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&q=80"
+            alt="Sachi Omakase sushi platter"
+            loading="lazy"
+          />
+          <div class="card-top-badge">★ &nbsp;4.8</div>
+          <div class="card-fav">🤍</div>
+        </div>
+        <div class="card-body">
+          <p class="card-cuisine">Japanese · Sushi</p>
+          <h3 class="card-name">Sachi Omakase</h3>
+          <div class="card-meta">
+            <span class="meta-pill delivery">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              35 – 45 min
+            </span>
+            <span class="meta-pill">₦ 3,000 min</span>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-footer-row">
+            <div class="card-rating">★ 4.8 <span>(874 reviews)</span></div>
+            <button class="card-order-btn">Order <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- ── Card 3 ── -->
+      <article class="resto-card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80"
+            alt="La Piazza margherita pizza"
+            loading="lazy"
+          />
+          <div class="card-top-badge">★ &nbsp;4.7</div>
+          <div class="card-fav">🤍</div>
+        </div>
+        <div class="card-body">
+          <p class="card-cuisine">Italian · Pizza</p>
+          <h3 class="card-name">La Piazza</h3>
+          <div class="card-meta">
+            <span class="meta-pill delivery">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              25 – 35 min
+            </span>
+            <span class="meta-pill free">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/>
+              </svg>
+              Free Delivery
+            </span>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-footer-row">
+            <div class="card-rating">★ 4.7 <span>(631 reviews)</span></div>
+            <button class="card-order-btn">Order <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- ── Card 4 ── -->
+      <article class="resto-card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80"
+            alt="Spice Route Indian curry dishes"
+            loading="lazy"
+          />
+          <div class="card-top-badge">★ &nbsp;4.6</div>
+          <div class="card-fav">🤍</div>
+        </div>
+        <div class="card-body">
+          <p class="card-cuisine">Indian · Curries</p>
+          <h3 class="card-name">Spice Route</h3>
+          <div class="card-meta">
+            <span class="meta-pill delivery">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              30 – 40 min
+            </span>
+            <span class="meta-pill">₦ 1,800 min</span>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-footer-row">
+            <div class="card-rating">★ 4.6 <span>(509 reviews)</span></div>
+            <button class="card-order-btn">Order <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- ── Card 5 ── -->
+      <article class="resto-card">
+        <div class="card-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80"
+            alt="The Green Plate healthy salad bowl"
+            loading="lazy"
+          />
+          <div class="card-top-badge">★ &nbsp;4.8</div>
+          <div class="card-fav">🤍</div>
+        </div>
+        <div class="card-body">
+          <p class="card-cuisine">Healthy · Vegan</p>
+          <h3 class="card-name">The Green Plate</h3>
+          <div class="card-meta">
+            <span class="meta-pill delivery">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              15 – 25 min
+            </span>
+            <span class="meta-pill free">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/>
+              </svg>
+              Free Delivery
+            </span>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-footer-row">
+            <div class="card-rating">★ 4.8 <span>(718 reviews)</span></div>
+            <button class="card-order-btn">Order <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /resto-grid -->
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-main">
+
+      <!-- Brand col -->
+      <div class="footer-brand">
+        <span class="logo">Nom<em>Nom</em></span>
+        <p>Fast, fresh, and delivered right to your door. Serving Lagos one meal at a time — from local faves to global cuisines.</p>
+        <div class="social-row">
+          <a class="social-btn" href="#" aria-label="Instagram">📸</a>
+          <a class="social-btn" href="#" aria-label="Twitter / X">🐦</a>
+          <a class="social-btn" href="#" aria-label="Facebook">📘</a>
+          <a class="social-btn" href="#" aria-label="TikTok">🎵</a>
+        </div>
+        <div class="app-badges">
+          <div class="app-badge">
+            <span class="app-badge-icon">🍎</span>
+            <div class="app-badge-text">
+              Download on the<br><strong>App Store</strong>
+            </div>
+          </div>
+          <div class="app-badge">
+            <span class="app-badge-icon">🤖</span>
+            <div class="app-badge-text">
+              Get it on<br><strong>Google Play</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Company col -->
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Investor Relations</a></li>
+        </ul>
+      </div>
+
+      <!-- For Restaurants col -->
+      <div class="footer-col">
+        <h4>For Partners</h4>
+        <ul>
+          <li><a href="#">List Your Restaurant</a></li>
+          <li><a href="#">Rider Programme</a></li>
+          <li><a href="#">Pharmacy Partners</a></li>
+          <li><a href="#">Business Account</a></li>
+          <li><a href="#">Advertise</a></li>
+        </ul>
+      </div>
+
+      <!-- Support col -->
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Centre</a></li>
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Report a Problem</a></li>
+          <li><a href="#">Safety</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>© 2025 <span>NomNom Technologies Ltd.</span> · All rights reserved · Lagos, Nigeria</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

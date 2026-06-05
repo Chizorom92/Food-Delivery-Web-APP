@@ -1,0 +1,266 @@
+ .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      animation: fadeUp 0.5s 0.3s ease both;
+    }
+
+    #img{
+      border-radius: 10px;
+      /* margin-top: 10px; */
+    }
+    .section-head h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: -0.3px;
+    }
+    .section-head a {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .section-head a:hover { opacity: 0.75; }
+
+
+ .resto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 20px;
+      /* border: 2px solid orange; */
+      border-radius: 10px;
+      padding: 1px;
+    }
+
+    /* Featured card spans full top row */
+    .resto-card:first-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+    }
+    .resto-card:first-child .card-img-wrap {
+      height: 100%;
+      min-height: 240px;
+    }
+    .resto-card:first-child .card-img-wrap img {
+      height: 100%;
+    }
+
+    .resto-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-l);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.22s, transform 0.22s, box-shadow 0.22s;
+      animation: fadeUp 0.5s ease both;
+    }
+    .resto-card:nth-child(1) { animation-delay: 0.35s; }
+    .resto-card:nth-child(2) { animation-delay: 0.42s; }
+    .resto-card:nth-child(3) { animation-delay: 0.49s; }
+    .resto-card:nth-child(4) { animation-delay: 0.56s; }
+    .resto-card:nth-child(5) { animation-delay: 0.63s; }
+
+    .resto-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(255,106,36,0.12);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .resto-card:hover .card-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .card-top-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(14,14,15,0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 30px;
+      padding: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: orange;
+    }
+
+    .card-fav {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(14,14,15,0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+    .card-fav:hover { background: rgba(255,106,36,0.2); }
+
+    .card-body {
+      padding: 16px 18px 18px;
+    }
+    .resto-card:first-child .card-body {
+      padding: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-cuisine {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-align: left;
+      color: orange;
+    }
+
+    .card-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+      text-align: left;
+      color: white;
+    }
+
+    .resto-card:first-child .card-name {
+      font-size: 26px;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      text-align: left;
+      color: white;
+    }
+    .resto-card:first-child .card-desc { display: block; }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-2);
+      background: var(--surface-2);
+      padding: 5px 11px;
+      border-radius: 30px;
+      text-align: center;
+    }
+    
+    .meta-pill.delivery {
+      background: rgb(88, 59, 5);
+      color: orange;
+      padding: 1px 10px;
+      }
+    .meta-pill.free    
+     { color: white;
+      background: rgb(4, 66, 4);
+      padding: 1px 10px;
+    }
+
+    .meta-pill-time {
+      background: rgb(37, 35, 32);
+      color: white;
+      font-size: 15px;
+      padding: 1px 10px;
+      border-radius: 30px;
+
+    }
+
+    .card-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
+    .resto-card:first-child .card-divider { margin: 20px 0; }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: orange;
+    }
+    .card-rating span { 
+      color: white; 
+      font-weight: 400; 
+      font-size: 12px; }
+
+    .card-order-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(255,106,36,0.2);
+      border-radius: var(--radius-s);
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .card-order-btn:hover {
+      background: var(--accent);
+      color: black;
+      border-color: var(--accent);
+    }
+
+    #cta-order-btn {
+      background: rgb(88, 59, 5);
+      border: 1px solid rgba(255,106,36,0.2);
+      color: white;
+      
+    }

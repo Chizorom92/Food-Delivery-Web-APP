@@ -1,0 +1,115 @@
+    @import "tailwindcss";
+    
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(0, 0, 11, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      animation: slideDown 0.5s ease both;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      
+    }
+    .logo em {
+      font-style: normal;
+      color: var(--accent)
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+      
+    }
+    .fa-magnifying-glass {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+      pointer-events: none;
+    }
+    .search-wrap input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid orange;
+      border-radius: 25px;
+      color: rgb(123, 105, 105);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      padding: 11px 16px 11px 42px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-wrap input::placeholder { color: var(--text-3); }
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .header-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hdr-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .hdr-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .cart-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius-m);
+      padding: 0 18px;
+      height: 40px;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .cart-btn:hover { opacity: 0.88; transform: scale(0.98); }
+
+
+    .fa-solid{
+  cursor: pointer;
+  margin-right: px
+}

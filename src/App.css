@@ -1,0 +1,61 @@
+ 
+  
+  
+  
+  *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:           #0E0E0F;
+      --surface:      #181819;
+      --surface-2:    #222224;
+      --card:         #1D1D1F;
+      --border:       rgba(255,255,255,0.07);
+      --border-hover: rgba(255,106,36,0.5);
+      --accent:       #FF6A24;
+      --accent-dim:   rgba(255,106,36,0.12);
+      --accent-glow:  rgba(255,106,36,0.25);
+      --gold:         #F5C842;
+      --green:        #3ECA8A;
+      --green-dim:    rgba(62,202,138,0.12);
+      --text:         #faf8f6;
+      --text-2:       #9A9898;
+      --text-3:       #5C5B5A;
+      --radius-s:     8px;
+      --radius-m:     14px;
+      --radius-l:     20px;
+      --radius-xl:    28px;
+      --shadow:       0 8px 32px rgba(0,0,0,0.45);
+      --shadow-card:  0 2px 12px rgba(0,0,0,0.35);
+    }
+
+   /* html, body{
+  scroll-behavior: smooth;
+  scroll-padding: 200px;
+} */
+
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── PAGE LOAD ANIMATIONS ──────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }

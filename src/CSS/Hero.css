@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+
+.location-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 32px;
+  font-size: 13px;
+  color: var(--text-2);
+  animation: fadeIn 0.6s 0.1s ease both;
+}
+.location-row svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.location-row strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.location-row .change {
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 2px;
+}
+.location-row .change:hover {
+  text-decoration: underline;
+}
+
+/* Style for Properties */
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 14px;
+  animation: fadeUp 0.5s 0.15s ease both;
+  text-align: left;
+  padding-left: 10px;
+  font-family: verdana;
+}
+
+
+
+/* ─── NAV GRID ──────────────────────────────────── */
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 10px;
+  margin: auto;
+  gap: 14px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.5s 0.2s ease both;
+}
+
+.nav-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  padding: 22px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition:
+    border-color 0.22s,
+    background 0.22s,
+    transform 0.18s;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 5px;
+  
+}
+
+.nav-card:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-2);
+  transform: translateY(-3px);
+}
+.nav-card.active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.nav-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+.nav-icon-wrap.food {
+  background: rgba(255, 106, 36, 0.14);
+}
+.nav-icon-wrap.pharma {
+  background: rgba(82, 167, 255, 0.12);
+}
+.nav-icon-wrap.bills {
+  background: rgba(62, 202, 138, 0.12);
+}
+
+.nav-card-label {
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  /* color: var(--text); */
+  color: rgb(232, 241, 238);
+}
+.nav-card.active .nav-card-label {
+  color: var(--accent);
+}
+
+.nav-card-sub {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: -8px;
+}
+
+.nav-badge {
+  margin-top: auto;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 30px;
+}
+.nav-badge.orange {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+.nav-badge.blue {
+  background: rgba(82, 167, 255, 0.1);
+  color: #52a7ff;
+}
+.nav-badge.green {
+  background: var(--green-dim);
+  color: var(--green);
+}
+
